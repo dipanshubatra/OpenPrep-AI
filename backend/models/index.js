@@ -55,6 +55,7 @@ const LearningPath = require('./LearningPath');
 const NotificationSettings = require('./NotificationSettings');
 const WeaknessReport = require('./WeaknessReport');
 const SecurityAuditLog = require('./SecurityAuditLog');
+const StudyGoal = require('./StudyGoal');
 const { Bounty, initBounty } = require('./Bounty');
 const { BountySolution, initBountySolution } = require('./BountySolution');
 const { BountySolutionVote, initBountySolutionVote } = require('./BountySolutionVote');
@@ -361,7 +362,12 @@ module.exports = {
   NotificationSettings,
   WeaknessReport,
   SecurityAuditLog,
+  User.hasMany(StudyGoal, { foreignKey: 'user', onDelete: 'CASCADE' });
+  StudyGoal.belongsTo(User, { foreignKey: 'user', as: 'userRef' });
+  Exam.hasMany(StudyGoal, { foreignKey: 'exam', onDelete: 'SET NULL' });
+  StudyGoal.belongsTo(Exam, { foreignKey: 'exam', as: 'examRef' });
   Bounty,
   BountySolution,
   BountySolutionVote,
+  StudyGoal,
 };
